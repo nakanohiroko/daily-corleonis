@@ -1,72 +1,83 @@
 @import url('https://fonts.googleapis.com/css2?family=Reenie+Beanie&display=swap');
 @import url('https://cdn.jsdelivr.net/npm/gen-interface-jp@0.1.2/400.css');
+@import 'tailwindcss';
+
+@theme {
+	/* Tailwind 3 と同じ色味を維持（a や .post-title の色と揃える） */
+	--color-blue-500: rgb(59 130 246);
+}
+
 /*
   The CSS in this style tag is based off of Bear Blog's default CSS.
   https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
   License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
  */
-body {
-	font-family: "Gen Interface JP", sans-serif;
-	margin: auto;
-	padding: 20px;
-	max-width: 85ch;
-	text-align: left;
-	background-color: #fff;
-	word-wrap: break-word;
-	overflow-wrap: break-word;
-	line-height: 1.5;
-	color: #4e4e4e;
+/* ユーティリティクラスで上書きできるよう、要素セレクタは base レイヤーに置く */
+@layer base {
+	body {
+		font-family: "Gen Interface JP", sans-serif;
+		margin: auto;
+		padding: 20px;
+		max-width: 85ch;
+		text-align: left;
+		background-color: #fff;
+		word-wrap: break-word;
+		overflow-wrap: break-word;
+		line-height: 1.5;
+		color: #4e4e4e;
+	}
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6,
+	strong,
+	b {
+		color: #222;
+	}
+	a {
+		color: rgb(59 130 246);
+	}
+	nav a {
+		margin-right: 10px;
+	}
+	textarea {
+		width: 100%;
+		font-size: 16px;
+	}
+	input {
+		font-size: 16px;
+	}
+	content {
+		line-height: 1.6;
+	}
+	table {
+		width: 100%;
+	}
+	img {
+		max-width: 100%;
+		height: auto;
+	}
+	code {
+		padding: 2px 5px;
+		background-color: #f2f2f2;
+	}
+	pre {
+		padding: 1rem;
+	}
+	pre > code {
+		all: unset;
+	}
+	blockquote {
+		border: 1px solid #999;
+		color: #222;
+		padding: 2px 0px 2px 20px;
+		margin: 0px;
+		font-style: italic;
+	}
 }
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-strong,
-b {
-	color: #222;
-}
-a {
-	color: rgb(59 130 246);
-}
-nav a {
-	margin-right: 10px;
-}
-textarea {
-	width: 100%;
-	font-size: 16px;
-}
-input {
-	font-size: 16px;
-}
-content {
-	line-height: 1.6;
-}
-table {
-	width: 100%;
-}
-img {
-	max-width: 100%;
-	height: auto;
-}
-code {
-	padding: 2px 5px;
-	background-color: #f2f2f2;
-}
-pre {
-	padding: 1rem;
-}
-pre > code {
-	all: unset;
-}
-blockquote {
-	border: 1px solid #999;
-	color: #222;
-	padding: 2px 0px 2px 20px;
-	margin: 0px;
-	font-style: italic;
-}
+
 .post{
 	margin-bottom: 2.8em;
 	padding-bottom:2.5em;
